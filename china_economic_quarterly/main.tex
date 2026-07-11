@@ -1,19 +1,16 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-% \documentclass[showhead]{ceq}
-\documentclass{ceq}
-
-\addbibresource{references.bib}
-
+\documentclass[showhead]{ceq}
 
 \ceqsetissuedate{2026-07}
 % \ceqsetissue{26}{4}
-\renewcommand{\articletitle}{风险感知、网络搜索与消费扭曲}
-\renewcommand{\articleauthors}{作者甲\quad 作者乙\quad 作者丙\textsuperscript{*}}
-\renewcommand{\articleabstract}{本文构造企业风险感知指标，考察风险信息冲击、网络搜索行为与居民消费结构之间的关系。基于城市层面的搜索指数和住户消费数据，本文发现，风险感知上升会显著抑制耐用品消费，并提高居民对预防性储蓄的需求。进一步分析表明，信息可得性、收入不确定性和家庭资产负债表状况是影响消费扭曲的重要机制。本文为理解数字信息环境下风险认知如何影响微观消费决策提供了经验证据。}
-\renewcommand{\articlekeywords}{风险感知；网络搜索；居民消费；预防性储蓄}
-% \renewcommand{\articledoi}{}
-% \renewcommand{\articlethanks}{}
+
+\ceqtitle{风险感知、网络搜索与消费扭曲}
+\ceqauthors{作者甲\quad 作者乙\quad 作者丙\textsuperscript{*}}
+\ceqabstract{本文构造风险感知指标，考察风险信息冲击、网络搜索行为与居民消费结构之间的关系。基于城市层面的搜索指数和住户消费数据，本文发现，风险感知上升会显著抑制耐用品消费，并提高居民对预防性储蓄的需求。进一步分析表明，信息可得性、收入不确定性和家庭资产负债表状况是影响消费扭曲的重要机制。本文为理解数字信息环境下风险认知如何影响微观消费决策提供了经验证据。}
+\ceqkeywords{风险感知；网络搜索；居民消费；预防性储蓄}
+% \ceqdoi{}
+\ceqthanks{本文为模板示例文本，作者信息、项目资助和致谢可在此处填写。}
 
 \begin{document}
 \ceqmaketitle
@@ -84,12 +81,12 @@
   \label{tab:baseline}
   \begin{tabular}{lcc}
     \toprule
-    变量     & (1)       & (2)      \\
+    变量 & (1) & (2) \\
     \midrule
     核心解释变量 & -0.123*** & -0.098** \\
-           & (0.034)   & (0.041)  \\
-    控制变量   & 否         & 是        \\
-    固定效应   & 是         & 是        \\
+                & (0.034)   & (0.041)  \\
+    控制变量     & 否        & 是       \\
+    固定效应     & 是        & 是       \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -119,5 +116,7 @@
 
 本文的政策含义是，在不确定性上升时期，稳定居民预期与改善信息沟通同样重要。政策部门不仅需要通过收入支持和信贷便利缓解实际约束，也需要及时、透明地回应公众关注，降低风险信息的过度放大。未来研究可以进一步利用微观家庭数据，识别不同收入群体、资产负债结构和信息获取能力下的异质性反应。
 
-\printbibliography
+\bibliographystyle{ceq-author-year}
+\bibliography{references}
+
 \end{document}

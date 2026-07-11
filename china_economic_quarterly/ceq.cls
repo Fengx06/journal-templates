@@ -29,81 +29,27 @@
 \RequirePackage{perpage}
 \RequirePackage{titlesec}
 \RequirePackage{hyperref}
-\RequirePackage[
-  backend=biber,
-  bibstyle=chinese-cajhss,
-  citestyle=authoryear-comp,
-  natbib=true,
-  uniquename=init,
-  gbnamefmt=familyahead,
-  sorting=nyt
-]{biblatex}
-\renewcommand*{\bibleftparen}{（}
-\renewcommand*{\bibrightparen}{）}
-\renewcommand*{\bibrangedash}{—}
-\AtBeginBibliography{%
-  \renewcommand*{\bibrangedash}{—}%
-  \renewcommand*{\revsdnamepunct}{，}%
-  \DeclareDelimFormat{multinamedelim}{，}%
-  \DeclareDelimFormat{finalnamedelim}{，and\space}%
-}
-\DeclareFieldFormat[article,incollection]{title}{“#1”}
-\DeclareFieldFormat{journaltitle}{\iffieldequalstr{userd}{chinese}{《#1》}{\mkbibemph{#1}}}
-\DeclareFieldFormat{booktitle}{\iffieldequalstr{userd}{chinese}{《#1》}{\mkbibemph{#1}}}
-\DeclareFieldFormat{pages}{#1}
-\DeclareBibliographyDriver{article}{%
-  \printnames{author}%
-  \setunit{，}%
-  \printfield[title]{title}%
-  \setunit{，}%
-  \printfield[journaltitle]{journaltitle}%
-  \setunit{，}%
-  \iffieldequalstr{userd}{chinese}
-    {\printtext{\thefield{year}年\iffieldundef{number}{}{第\thefield{number}期}\iffieldundef{pages}{}{，第\thefield{pages}页}}}
-    {\printtext{\thefield{year}}\setunit{，}\printtext{\thefield{volume}\iffieldundef{number}{}{\printtext[parens]{\thefield{number}}}}\iffieldundef{pages}{}{\setunit{，}\printtext{\thefield{pages}}}}%
-  \finentry}
-\DeclareBibliographyDriver{book}{%
-  \printnames{author}%
-  \setunit{\iffieldequalstr{userd}{chinese}{：}{，}}%
-  \printfield{title}%
-  \setunit{，}%
-  \printlist{location}%
-  \setunit{：}%
-  \printlist{publisher}%
-  \setunit{，}%
-  \printtext{\thefield{year}\iffieldequalstr{userd}{chinese}{年}{}}%
-  \finentry}
-\DeclareBibliographyDriver{incollection}{%
-  \printnames{author}%
-  \setunit{，}%
-  \printfield[title]{title}%
-  \setunit{\iffieldequalstr{userd}{chinese}{，见}{\addcomma\space in\space}}%
-  \printnames{editor}%
-  \iffieldequalstr{userd}{chinese}{编：}{}%
-  \printfield[booktitle]{booktitle}%
-  \setunit{，}%
-  \printlist{location}%
-  \setunit{：}%
-  \printlist{publisher}%
-  \setunit{，}%
-  \printtext{\thefield{year}\iffieldequalstr{userd}{chinese}{年}{}}%
-  \finentry}
-\defbibenvironment{bibliography}
-  {\list{[\arabic{enumi}]}
-    {\usecounter{enumi}%
-     \setlength{\leftmargin}{2.8em}%
-     \setlength{\labelwidth}{2.2em}%
-     \setlength{\labelsep}{0.6em}%
-     \setlength{\itemsep}{0pt}%
-     \setlength{\parsep}{0pt}}}
-  {\endlist}
-  {\item}
+\RequirePackage[authoryear]{natbib}
+\setcitestyle{open={（},close={）},aysep={，},yysep={；},notesep={：}}
+\renewcommand{\refname}{参考文献}
 
-\IfFontExistsTF{FangSong}{\setCJKmainfont{FangSong}}{\setCJKmainfont{SimSun}}
+\makeatletter
+\renewcommand\NAT@spacechar{ }
+\renewcommand\NAT@nmfmt[1]{#1}
+\renewcommand\NAT@biblabel[1]{[#1]\hfill}
+\renewcommand\NAT@bibsetup[1]{%
+  \settowidth\labelwidth{\@biblabel{#1}}%
+  \setlength{\leftmargin}{\labelwidth}%
+  \addtolength{\leftmargin}{\labelsep}%
+  \setlength{\itemsep}{\bibsep}%
+  \setlength{\parsep}{\z@}}
+\makeatother
+
+\IfFontExistsTF{FangSong}{\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{FangSong}}{\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{SimSun}}
 \IfFontExistsTF{KaiTi}{\setCJKsansfont{KaiTi}}{\setCJKsansfont{SimSun}}
 \IfFontExistsTF{FangSong}{\setCJKmonofont{FangSong}}{\setCJKmonofont{SimSun}}
 \IfFontExistsTF{SimHei}{\newCJKfontfamily\ceqhei{SimHei}}{\newCJKfontfamily\ceqhei{SimSun}[AutoFakeBold=2]}
-\IfFontExistsTF{FangSong}{\newCJKfontfamily\ceqfangsong{FangSong}}{\newCJKfontfamily\ceqfangsong{SimSun}}
+\IfFontExistsTF{FangSong}{\newCJKfontfamily\ceqfangsong{FangSong}[AutoFakeBold=2,AutoFakeSlant=0.2]}{\newCJKfontfamily\ceqfangsong{SimSun}[AutoFakeBold=2,AutoFakeSlant=0.2]}
 \IfFontExistsTF{KaiTi}{\newCJKfontfamily\ceqkai{KaiTi}}{\newCJKfontfamily\ceqkai{SimSun}}
 \IfFontExistsTF{Segoe UI Symbol}{\newfontfamily\ceqsymbol{Segoe UI Symbol}}{\newfontfamily\ceqsymbol{Arial}}
 \let\ceqlabel\ceqkai
@@ -116,8 +62,12 @@
 \renewcommand{\headrulewidth}{0pt}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
 \linespread{1}
+\renewcommand{\arraystretch}{1.15}
 \captionsetup{font={normalsize},labelsep=quad}
+\DeclareCaptionLabelFormat{ceqsubfigure}{（#2）}
+\AtBeginDocument{\captionsetup[subfigure]{labelformat=ceqsubfigure}}
 \MakePerPage{footnote}
 \newcommand{\ceqcirclefootnote}[1]{%
   {\ceqsymbol\ifcase#1\or ①\or ②\or ③\or ④\or ⑤\or ⑥\or ⑦\or ⑧\or ⑨\or ⑩\else #1\fi}}
@@ -128,6 +78,19 @@
 \renewcommand{\thesubsection}{（\chinese{subsection}）}
 \renewcommand{\thesubsubsection}{\arabic{subsubsection}.}
 \renewcommand{\theparagraph}{（\arabic{paragraph}）}
+
+\makeatletter
+\let\ceq@appendix\appendix
+\renewcommand{\appendix}{%
+  \ceq@appendix
+  \setcounter{table}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{equation}{0}%
+  \renewcommand{\thetable}{\Alph{section}.\arabic{table}}%
+  \renewcommand{\thefigure}{\Alph{section}.\arabic{figure}}%
+  \renewcommand{\theequation}{\Alph{section}.\arabic{equation}}%
+}
+\makeatother
 
 \titleformat{\section}[block]
 {\centering\ceqkai\fontsize{14pt}{14pt}\selectfont}
@@ -142,9 +105,9 @@
 {\thesubsubsection}{0.5em}{}
 \titlespacing*{\subsubsection}{2em}{0pt}{0pt}
 \titleformat{\paragraph}[runin]
-{\ceqfangsong\fontsize{9.7pt}{15pt}\selectfont}
-{\theparagraph}{0pt}{}
-\titlespacing*{\paragraph}{2em}{0pt}{0pt}
+{\rmfamily\ceqfangsong\bfseries\fontsize{9pt}{15pt}\selectfont}
+{}{0pt}{}
+\titlespacing*{\paragraph}{2em}{0pt}{0.5em}
 
 \newcommand{\ceqmonthname}[1]{%
   \ifcase#1\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi}
@@ -180,6 +143,12 @@
 \newcommand{\articlekeywords}{}
 \newcommand{\articledoi}{}
 \newcommand{\articlethanks}{}
+\newcommand{\ceqtitle}[1]{\renewcommand{\articletitle}{#1}}
+\newcommand{\ceqauthors}[1]{\renewcommand{\articleauthors}{#1}}
+\newcommand{\ceqabstract}[1]{\renewcommand{\articleabstract}{#1}}
+\newcommand{\ceqkeywords}[1]{\renewcommand{\articlekeywords}{#1}}
+\newcommand{\ceqdoi}[1]{\renewcommand{\articledoi}{#1}}
+\newcommand{\ceqthanks}[1]{\renewcommand{\articlethanks}{#1}}
 \newcommand{\ceqbodyfont}{\rmfamily\ceqfangsong\fontsize{9.7pt}{15pt}\selectfont}
 \newcommand{\ceqbibfont}{\rmfamily\ceqfangsong\fontsize{9.7pt}{15pt}\selectfont}
 
@@ -211,4 +180,4 @@
 }
 
 \AtBeginDocument{\ceqbodyfont}
-\AtBeginBibliography{\ceqbibfont}
+\AtBeginEnvironment{thebibliography}{\ceqbibfont}
